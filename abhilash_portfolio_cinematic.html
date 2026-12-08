@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Abhilash Pitta — Data operations, ML and software</title>
+<meta name="claude:search" content="Scroll-driven personal portfolio for Abhilash Pitta, a computer science graduate and data operations analyst. Visitors scroll through work experience, two machine learning and full-stack projects, skills laid out as shipping containers on a ship deck, education and certifications. Styled like a cinematic freight-logistics site: huge extended type, black, white and electric blue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eceef1;--ink:#07080d;--ghost:#dadde3;--mute:#4b5260;--blue:#1022ff;--disp:'Archivo','Arial Black',Impact,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#14161c;--ink:#f1f3f7;--ghost:#222632;--mute:#a3acbb}}
+:root[data-theme="dark"]{--paper:#14161c;--ink:#f1f3f7;--ghost:#222632;--mute:#a3acbb}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);background:#07080d}
+body{background:#07080d;color:#f1f3f7;font:400 16px/1.6 var(--mono);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.light{--fg:var(--ink);--mu:var(--mute);--bd:#c3c8d1;--gh:var(--ghost);--ac:var(--blue);background:var(--paper);color:var(--fg)}
+.dark{--fg:#f1f3f7;--mu:#a3acbb;--bd:#262b3a;--gh:#11141d;--ac:#5b6bff;background:#07080d;color:var(--fg)}
+.sea{--fg:#fff;--mu:#c3cdf5;--bd:rgba(255,255,255,.25);--gh:rgba(255,255,255,.07);--ac:#fff;color:#fff;background:repeating-radial-gradient(circle at 28% 18%,rgba(255,255,255,.05) 0 2px,transparent 2px 30px),linear-gradient(180deg,#0a1a6e,#06113f 60%,#050b2a)}
+.fog{--fg:#07080d;--mu:#1a2250;--bd:rgba(7,8,13,.3);color:#fff;background:linear-gradient(180deg,#050b2a 0,#3040c8 45%,#c9d1ff 100%)}
+section,header{position:relative;overflow:hidden}
+section{padding:clamp(88px,14vw,170px) 0}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto;position:relative;z-index:1}
+.ghost{position:absolute;left:4vw;top:5%;font:900 clamp(90px,24vw,320px)/1 var(--disp);font-stretch:125%;color:var(--gh);white-space:nowrap;pointer-events:none;user-select:none;will-change:transform}
+h1,h2{font-family:var(--disp);font-weight:900;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em}
+h2{font-size:clamp(32px,6vw,82px);line-height:.95}
+em{font-style:normal;color:var(--ac)}
+.k{font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top,0px)) 22px 0;mix-blend-mode:difference;color:#fff;font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+nav div{display:flex;gap:26px}
+.tab{position:fixed;right:env(safe-area-inset-right,0px);top:50%;transform:translateY(-50%);z-index:60;background:var(--blue);color:#fff;writing-mode:vertical-rl;padding:16px 8px;font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 9vh}
+.hero h1{font-size:clamp(46px,12.6vw,190px);line-height:.86;margin:0 0 28px}
+.hero .wrap{display:block}
+.crane{position:absolute;right:14vw;top:24vh;will-change:transform;z-index:1}
+.crane::before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:130vh;background:var(--fg)}
+.box{width:clamp(150px,28vw,330px);aspect-ratio:2.4/1;border-radius:3px;background:repeating-linear-gradient(90deg,#1022ff 0 7px,#0d1bd0 7px 9px);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px;font:500 11px var(--mono);letter-spacing:.14em;box-shadow:0 24px 40px -18px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.18)}
+.box b{font:900 clamp(16px,3vw,32px)/1 var(--disp);font-stretch:125%;letter-spacing:-.01em}
+.sub{max-width:560px;color:var(--mu);font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,90px);align-items:start}
+.grid h2{position:sticky;top:90px}
+h3{font:800 clamp(20px,2.6vw,30px)/1.1 var(--disp);font-stretch:112%;text-transform:uppercase;margin:10px 0 18px}
+ul{list-style:none;display:grid;gap:12px}
+li{color:var(--mu);font-size:14px;padding-left:20px;position:relative}
+li::before{content:"";position:absolute;left:0;top:.7em;width:9px;height:2px;background:var(--ac)}
+.mini{margin-top:34px;padding-top:22px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.pan{border:1px solid var(--bd);background:rgba(255,255,255,.55);padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;gap:16px}
+.light .pan{background:color-mix(in srgb,var(--paper) 70%,#fff)}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:56px}
+.panels .pan+.pan{border-left:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--bd);padding:4px 9px}
+.deck{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,44px);margin-top:56px;padding:clamp(18px,3vw,36px);border:1px solid rgba(255,255,255,.18);background:rgba(2,8,40,.35)}
+.bay h4{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#c3cdf5;margin-bottom:12px}
+.c{background:repeating-linear-gradient(90deg,var(--c) 0 8px,color-mix(in srgb,var(--c) 80%,#000) 8px 10px);color:var(--t);padding:11px 12px;margin-bottom:7px;border-radius:2px;font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;box-shadow:inset 0 0 0 1px rgba(0,0,0,.28)}
+.tl{display:grid;gap:30px}
+.tl div{border-top:1px solid var(--bd);padding-top:16px}
+.tl b{display:block;font:800 18px/1.2 var(--disp);font-stretch:110%;text-transform:uppercase}
+.tl small,.cert small{display:block;color:var(--mu);font-size:13px}
+.cert{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--bd);padding:16px 0}
+.cert b{font:600 15px/1.3 var(--mono)}
+.cert .k{white-space:nowrap}
+.fog h2{font-size:clamp(34px,7vw,98px);max-width:900px;color:#fff}
+.links{margin-top:clamp(90px,16vw,200px);display:grid;gap:10px;font:500 clamp(15px,2vw,20px) var(--mono);color:#07080d}
+.links a{display:flex;gap:10px;border-bottom:1px solid rgba(7,8,13,.3);padding-bottom:10px}
+.links a::before{content:"↗"}
+.links a:hover{color:var(--blue)}
+.foot{margin-top:46px;color:#1a2250}
+@media (max-width:800px){.grid,.panels,.deck{grid-template-columns:1fr}.grid h2{position:static}.panels .pan+.pan{border-left:1px solid var(--bd);border-top:0}.crane{right:9vw;top:20vh}nav div{display:none}.cert{flex-direction:column;gap:4px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
+</style>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+<nav><a href="#top">AP</a><div><a href="#experience">Work</a><a href="#projects">Projects</a><a href="#stack">Stack</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav>
+<div class="tab">Open to roles · Hyderabad</div>
+
+<header class="light hero" id="top">
+  <div class="ghost" data-x>PORTFOLIO</div>
+  <div class="crane" id="crane"><div class="box"><span>DATA / ML / CODE</span><b>B.TECH CSE</b></div></div>
+  <div class="wrap">
+    <h1>Abhilash<br>Pitta</h1>
+    <p class="sub">Computer science graduate. Data operations for Google at Virtusa, plus machine learning and full-stack projects built end to end.</p>
+  </div>
+</header>
+
+<section class="dark" id="experience">
+  <div class="ghost" data-x>EXPERIENCE</div>
+  <div class="wrap grid">
+    <h2 class="rv">Quality checked. <em>Delivered on time.</em></h2>
+    <div class="rv">
+      <p class="k">Dec 2025 – Sep 2026 · Client: Google</p>
+      <h3>KPO Analyst — Virtusa Consulting Services</h3>
+      <ul>
+        <li>Supported Google account operations by processing, reviewing and analyzing large volumes of data against quality and turnaround-time standards.</li>
+        <li>Applied quality-check protocols to keep daily deliverables accurate, consistent and compliant.</li>
+        <li>Worked with team leads and stakeholders to resolve discrepancies and meet SLA commitments.</li>
+        <li>Flagged recurring issues and suggested process improvements to raise operational efficiency.</li>
+      </ul>
+      <div class="mini"><span>Web Development Intern — VaultofCodes.in</span><span class="k">Feb 2024</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="light" id="projects">
+  <div class="ghost" data-x>PROJECTS</div>
+  <div class="wrap">
+    <h2 class="rv">Two builds.<br><em>End to end.</em></h2>
+    <div class="panels">
+      <article class="pan rv">
+        <p class="k">Aug – Nov 2024</p>
+        <h3>Flood forecasting using machine learning</h3>
+        <div class="tags"><span>Pandas</span><span>NumPy</span><span>scikit-learn</span><span>XGBoost</span></div>
+        <ul>
+          <li>Built Random Forest and XGBoost models to predict flood risk from rainfall and river-level data.</li>
+          <li>Preprocessed time-series data and engineered features to improve accuracy and reliability.</li>
+          <li>Enabled early-warning alerts and risk visualization for proactive disaster management.</li>
+        </ul>
+      </article>
+      <article class="pan rv">
+        <p class="k">Dec 2024 – Apr 2025</p>
+        <h3>Navigating the path to academic success</h3>
+        <div class="tags"><span>Python</span><span>Django</span><span>MySQL</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+        <ul>
+          <li>Developed a personalized recommendation system that guides students on study strategies from their performance, learning styles and habits.</li>
+          <li>Used data analysis and machine learning to surface patterns and actionable insights.</li>
+          <li>Created an interface that visualizes academic progress, tracks goals and suggests tailored resources.</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sea" id="stack">
+  <div class="ghost" data-x>CARGO</div>
+  <div class="wrap">
+    <h2 class="rv">Skills,<br>loaded <em>on deck.</em></h2>
+    <div class="deck rv">
+      <div class="bay" style="--c:#e5322d;--t:#fff"><h4>Languages</h4><div class="c">Python</div><div class="c">Java</div><div class="c">C</div><div class="c">C++</div></div>
+      <div class="bay" style="--c:#1fae5b;--t:#04210f"><h4>Web development</h4><div class="c">HTML</div><div class="c">CSS</div><div class="c">JavaScript</div></div>
+      <div class="bay" style="--c:#ffd23a;--t:#2a2100"><h4>Databases</h4><div class="c">SQL</div><div class="c">MySQL</div></div>
+      <div class="bay" style="--c:#ff8a1f;--t:#2b1300"><h4>Machine learning · basic</h4><div class="c">Algorithms</div><div class="c">Model development</div><div class="c">Data preprocessing</div></div>
+      <div class="bay" style="--c:#e9edf5;--t:#0b1020"><h4>Version control</h4><div class="c">Git</div><div class="c">GitHub</div></div>
+      <div class="bay" style="--c:#1f5fe0;--t:#fff"><h4>Systems</h4><div class="c">Operating systems</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="education">
+  <div class="ghost" data-x>EDUCATION</div>
+  <div class="wrap grid">
+    <div class="rv">
+      <h2>Education <em>&amp; proof.</em></h2>
+      <div class="tl" style="margin-top:44px">
+        <div><b>B.Tech, Computer Science Engineering</b><small>Jayamukhi Institute of Technological Sciences · Dec 2021 – Jun 2025</small><small>GPA 7.26 / 10.0 · Data Structures and Algorithms, Database Management Systems, Operating Systems, Core Language</small></div>
+        <div><b>SR Junior College</b><small>Jun 2019 – Mar 2021 · GPA 6.38 / 10.0</small></div>
+        <div><b>Indian High School</b><small>Jun 2018 – Mar 2019 · GPA 8.7 / 10.0</small></div>
+      </div>
+    </div>
+    <div class="rv">
+      <p class="k" style="margin-bottom:14px">Certifications</p>
+      <div class="cert"><div><b>Data Analytics and Visualization Job Simulation</b><small>Accenture North America · Forage</small></div><span class="k">Jun 2025</span></div>
+      <div class="cert"><div><b>Australia’s Data Analytics</b><small>Deloitte</small></div><span class="k">Jun 2025</span></div>
+      <div class="cert"><div><b>Data Analytics Essentials</b><small>Cisco Networking Academy</small></div><span class="k">Dec 2024</span></div>
+      <div class="cert"><div><b>Java Fundamentals</b><small>Infosys Springboard</small></div><span class="k">Jan 2024</span></div>
+      <div class="cert"><div><b>Python course completion</b><small>Kaggle</small></div><span class="k">Jun 2023</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="fog" id="contact">
+  <div class="wrap">
+    <h2 class="rv">Open to roles in software, data and systems.</h2>
+    <div class="links rv">
+      <a href="mailto:pittaabhilash273@gmail.com">pittaabhilash273@gmail.com</a>
+      <a href="tel:+919063953698">+91 90639 53698</a>
+      <a href="https://linkedin.com/in/Abhilashpitta" target="_blank" rel="noopener">linkedin.com/in/Abhilashpitta</a>
+      <a href="https://github.com/abhilashpitta" target="_blank" rel="noopener">github.com/abhilashpitta</a>
+    </div>
+    <p class="k foot">Hyderabad, India · © 2026 Abhilash Pitta</p>
+  </div>
+</section>
+
+<script>
+const $=s=>[...document.querySelectorAll(s)];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$('.rv').forEach(el=>io.observe(el));
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const crane=document.getElementById('crane'),gh=$('[data-x]');let p=false;
+  const tick=()=>{p=false;const y=scrollY,vh=innerHeight;
+    crane.style.transform=`translate3d(${Math.min(y*.1,70)}px,${Math.min(y*.5,vh*.55)}px,0) rotate(${Math.min(y*.008,5)}deg)`;
+    gh.forEach(g=>{const r=g.parentElement.getBoundingClientRect();g.style.transform=`translate3d(${(r.top-vh)*.16}px,0,0)`})};
+  addEventListener('scroll',()=>{if(!p){p=true;requestAnimationFrame(tick)}},{passive:true});tick();
+}
+</script>
+</body>
+</html>
